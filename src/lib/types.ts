@@ -109,21 +109,32 @@ export interface Notion {
   fromSupport: string;
 }
 
+export type SectionKind = 'plus' | 'minus' | 'cause' | 'consequence' | 'solution' | 'info';
+
 export interface Theme {
   id: string;
   title: string;
   fr: string;
   family: Family;
+  /** chapitre ou document d'origine */
   chapter?: string;
   definition: string;
   idea: string;
-  causes: string[];
-  consequences: string[];
-  solutions: string[];
-  extra?: { title: string; items: string[] }[];
+  sections: { title: string; kind: SectionKind; items: string[] }[];
+  /** chiffres tels qu'ils figurent dans le cours (non actualisés) */
   figures?: string[];
+  /** phrases utiles en anglais tirées des supports */
   keyPhrases?: string[];
+  /** à retenir pour le QCM */
+  remember: string[];
   supportNote: string;
+}
+
+export interface VocabSet {
+  id: string;
+  title: string;
+  fr: string;
+  family: Family;
 }
 
 export type Family = 'Travail' | 'Entreprise' | 'Société & consommation' | 'Responsabilité & durabilité' | 'Technologie & actualité' | 'Méthodes & langue';

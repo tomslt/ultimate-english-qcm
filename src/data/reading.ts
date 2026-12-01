@@ -1,0 +1,407 @@
+import type { Level, McqItem, Passage } from '../lib/types';
+
+// Textes de compréhension rédigés pour l'entraînement à partir des thèmes du cours.
+// Ce ne sont pas les documents originaux : les chiffres repris sont ceux cités dans les supports.
+
+export const QTYPE_LABEL: Record<string, string> = {
+  general: 'Idée générale',
+  main: 'Idée principale',
+  detail: 'Détail du texte',
+  vocab: 'Vocabulaire en contexte',
+  cause: 'Cause / conséquence',
+  inference: 'Déduction',
+};
+
+type Q = [qtype: string, prompt: string, options: string[], exp: string];
+
+interface ReadingDef {
+  id: string;
+  title: string;
+  theme: string;
+  lvl: Level;
+  intro?: string;
+  paragraphs: string[];
+  questions: Q[];
+}
+
+const DEFS: ReadingDef[] = [
+  {
+    id: 'workspaces',
+    title: 'Where should we work?',
+    theme: 'open-plan',
+    lvl: 2,
+    paragraphs: [
+      'Ten years ago, most office workers had a simple routine: they commuted to the same building every morning and sat at the same desk all day. Today, the picture is very different. Many companies have adopted open-plan offices, millions of employees work remotely part of the week, and a growing number of freelancers rent a desk in a coworking space.',
+      'Open-plan offices were designed to make communication easier. With little or no separation between desks, employees can get information quickly and stay in touch with their managers. Companies also like them because they are economical: more people fit in the same space, and the layout can be changed easily. However, many employees complain about the noise and the lack of privacy. Some say they feel constantly watched over, which increases their stress.',
+      'Remote work solves some of these problems. Without a daily commute, workers save time and money, and they can organise their own schedules. But working from home has its own drawbacks. Remote workers often miss social interaction, and team spirit can suffer. They also need to be well organised, because the line between professional and personal life can easily become blurred.',
+      'Coworking spaces offer a middle way. They are shared workplaces where people from different companies and sectors work side by side. Members feel part of a community and can expand their professional network. On the other hand, membership fees can be high, privacy is limited, and because most coworking spaces are located in big cities, commuting is often still necessary.',
+      'In the end, there is no perfect solution. The best workspace probably depends on the job, the company and the personality of each worker.',
+    ],
+    questions: [
+      ['general', 'What is the text mainly about?', ['Different ways of organising where people work', 'The history of office furniture', 'How to find a job in a big city', 'The rise of freelance salaries'],
+        "Le texte compare trois façons de travailler : open space, télétravail et coworking."],
+      ['detail', 'Why do companies like open-plan offices, according to the text?', ['They are economical and easy to reorganise.', 'They guarantee privacy.', 'They reduce the number of managers.', 'They are located in the countryside.'],
+        "Paragraphe 2 : *they are economical … and the layout can be changed easily*."],
+      ['vocab', "In paragraph 2, 'watched over' is closest in meaning to…", ['monitored', 'protected', 'forgotten', 'paid'],
+        "Se sentir *watched over* = se sentir surveillé, ce qui augmente le stress."],
+      ['cause', 'Why do remote workers need to be well organised?', ['Because the line between work and personal life can become blurred.', 'Because they must commute every day.', 'Because their membership fees are high.', 'Because they share their desks.'],
+        "Paragraphe 3 : *because the line between professional and personal life can easily become blurred*."],
+      ['detail', 'Which drawback of coworking spaces is NOT mentioned?', ['They are too quiet.', 'Membership fees can be high.', 'Privacy is limited.', 'Commuting is often still necessary.'],
+        "Le paragraphe 4 cite les frais, le manque d'intimité et les trajets, jamais le calme."],
+      ['inference', 'What does the author conclude?', ['Each solution has advantages and drawbacks.', 'Remote work is the best solution for everyone.', 'Open-plan offices should be banned.', 'Coworking spaces will disappear.'],
+        "Dernier paragraphe : *there is no perfect solution* ; tout dépend du métier et de la personne."],
+      ['vocab', "'A middle way' (paragraph 4) means…", ['a compromise between two options', 'the centre of a city', 'a road between two offices', 'an average salary'],
+        "*a middle way* = un compromis, une voie intermédiaire entre le bureau et le domicile."],
+    ],
+  },
+  {
+    id: 'resignation',
+    title: 'The Great Resignation',
+    theme: 'great-resignation',
+    lvl: 2,
+    paragraphs: [
+      'In 2021, something unusual happened in the United States. Instead of being laid off, millions of workers decided to leave their jobs voluntarily. Journalists soon gave the phenomenon a name: the Great Resignation. According to figures quoted in the course material, around 4.5 million Americans resigned in a single month.',
+      'Why did so many people quit? For some, the main reason was money: they were tired of low wages and felt they could find better-paid positions elsewhere. For others, the pandemic had been a turning point. After months of lockdowns and health fears, many employees reconsidered their priorities. They wanted better working conditions, more flexibility and more time with their families.',
+      'Some sectors were hit harder than others. Hospitality – hotels, restaurants and bars – lost more than a million workers, and retail and health care also struggled to keep their staff. Employers in these sectors suddenly faced a labour shortage: they published job offers, but few applicants replied. At one point, millions of positions remained unfilled.',
+      'To attract and keep workers, many companies had to react. Some raised wages, others offered bonuses, flexible hours or the possibility of working remotely. For workers, the Great Resignation was a reminder that they also had power on the job market.',
+    ],
+    questions: [
+      ['main', 'What was the Great Resignation?', ['A wave of voluntary resignations', 'A wave of layoffs', 'A new law against unemployment', 'A strike in the health sector'],
+        "Paragraphe 1 : *millions of workers decided to leave their jobs voluntarily*."],
+      ['detail', 'According to the figures quoted, how many Americans resigned in a single month?', ['Around 4.5 million', 'Around 1 million', 'Around 10 million', 'Around 450,000'],
+        "Paragraphe 1 : *around 4.5 million Americans resigned in a single month* (chiffre du support)."],
+      ['cause', 'Which reason for quitting is mentioned in the text?', ['Low wages', 'Too many holidays', 'The closure of their company', 'A ban on remote work'],
+        "Paragraphe 2 : *they were tired of low wages*."],
+      ['vocab', "In paragraph 2, 'a turning point' means…", ['a moment of important change', 'a place where cars turn', 'a bonus', 'a holiday'],
+        "*a turning point* = un tournant, un moment de changement important."],
+      ['detail', 'Which sector lost more than a million workers?', ['Hospitality', 'Retail', 'Health care', 'Mining'],
+        "Paragraphe 3 : *Hospitality … lost more than a million workers*."],
+      ['cause', 'What was a consequence for employers in these sectors?', ['They could not find enough workers.', 'They had too many applicants.', 'They closed all their hotels.', 'They reduced wages.'],
+        "Paragraphe 3 : *a labour shortage … few applicants replied*."],
+      ['inference', 'What does the last sentence suggest?', ['Workers were in a stronger position to negotiate.', 'Workers lost all their rights.', 'Companies stopped hiring.', 'Unemployment increased sharply.'],
+        "*they also had power on the job market* : les salariés pouvaient mieux négocier (salaires, flexibilité)."],
+    ],
+  },
+  {
+    id: 'stress',
+    title: 'Stressed out',
+    theme: 'stress',
+    lvl: 2,
+    paragraphs: [
+      'Stress has always been part of working life, but surveys suggest that stress levels are now higher than before the pandemic – and not only among workers. Across the board, people report feeling more anxious about the future, and their mental health and well-being are affected.',
+      "Experts point to several causes. The first is global economic uncertainty: rising prices and the fear of losing one's job weigh on many households. The second is the way we work. Remote and hybrid work have brought flexibility, but they have also reduced collaboration. When colleagues no longer meet, it becomes more difficult to solve problems together. Finally, many employees face pressures at home, and some feel they lack support and resources at work.",
+      'So how can we cope with stress? According to specialists, individuals should first look after themselves: sleep enough, take breaks and keep a plan for themselves and their families. But the responsibility does not lie only with employees. Companies should also pay attention to the well-being of their staff, for example by training managers to recognise the signs of stress.',
+      'Paradoxically, some reports show that stress seems to be off the agenda for a number of companies, which now focus on other priorities such as costs. For many experts, this is a mistake: stressed employees are less productive and more likely to leave.',
+    ],
+    questions: [
+      ['general', 'What is the main topic of the text?', ['The causes of stress at work and how to deal with it', 'The history of hybrid work', 'How to become a manager', 'Why prices are rising'],
+        "Le texte présente les causes du stress puis les solutions."],
+      ['detail', 'According to the text, who is affected by higher stress levels?', ['Not only workers but people in general', 'Only managers', 'Only remote workers', 'Only young people'],
+        "Paragraphe 1 : *not only among workers*, *across the board*."],
+      ['cause', 'How has hybrid work contributed to stress, according to the text?', ['It has reduced collaboration between colleagues.', 'It has made commuting longer.', 'It has increased wages.', 'It has created more meetings.'],
+        "Paragraphe 2 : *they have also reduced collaboration*."],
+      ['vocab', "'To cope with stress' (paragraph 3) means…", ['to deal with stress', 'to create stress', 'to ignore stress', 'to measure stress'],
+        "*to cope with* = faire face à."],
+      ['detail', 'Which piece of advice for individuals is given?', ['Sleep enough and take breaks.', 'Work longer hours.', 'Avoid their families.', 'Change jobs every year.'],
+        "Paragraphe 3 : *sleep enough, take breaks and keep a plan*."],
+      ['vocab', "'Off the agenda' (paragraph 4) means…", ['no longer a priority', 'at the top of the list', 'written in a diary', 'forbidden by law'],
+        "*off the agenda* = retiré de l'ordre du jour, plus prioritaire."],
+      ['inference', 'Why do experts think ignoring stress is a mistake for companies?', ['Stressed employees are less productive and may leave.', 'Stress makes employees work harder.', 'Stress reduces costs.', 'Employees prefer stressful jobs.'],
+        "Dernière phrase : *stressed employees are less productive and more likely to leave*."],
+    ],
+  },
+  {
+    id: 'fashion',
+    title: 'The true cost of a cheap T-shirt',
+    theme: 'fast-fashion',
+    lvl: 3,
+    paragraphs: [
+      'A T-shirt for five euros, a dress for fifteen: fast-fashion brands have made clothes cheaper than ever. Online retailers such as Boohoo and Missguided, studied in an article published by The Independent in 2019, release new collections almost every week. Their business model is simple: produce quickly, sell cheaply and encourage customers to come back again and again.',
+      'This model has been extremely successful. According to the figures quoted in the article, clothing production doubled between 2000 and 2014, and the number of garments produced each year exceeded 100 billion. At the same time, consumers keep their clothes for a shorter period: a garment that used to last several years is now often thrown away after a few months.',
+      'The environmental cost is enormous. The textile industry contributes to carbon emissions, uses huge amounts of water and relies on hazardous chemicals. Critics argue that the fast-fashion model is simply not sustainable, because it is based on overconsumption. Some brands have also been accused of lagging behind: they communicate about the environment but take little real action.',
+      "Solutions exist. Brands can use recycled materials, limit the use of hazardous chemicals and reuse their unsold stock instead of destroying it. In the United Kingdom, some companies have signed the Sustainable Clothing Action Plan (SCAP), which sets targets to reduce the impact of clothing. Consumers have a role to play too: buying fewer, better-quality clothes is one of the most effective ways to reduce the fashion industry's footprint.",
+    ],
+    questions: [
+      ['main', 'What is the main idea of the text?', ['Cheap clothes have a high environmental cost.', 'Fast fashion is good for the planet.', 'Clothes are more expensive than before.', 'British brands only sell sustainable clothes.'],
+        "Titre et paragraphe 3 : *The environmental cost is enormous*."],
+      ['detail', 'What happened to clothing production between 2000 and 2014, according to the article?', ['It doubled.', 'It fell by half.', 'It stayed the same.', 'It tripled.'],
+        "Paragraphe 2 : *clothing production doubled between 2000 and 2014*."],
+      ['vocab', "'Garment' (paragraph 2) means…", ['a piece of clothing', 'a shop', 'a factory', 'a fabric'],
+        "*a garment* = un vêtement."],
+      ['cause', "Why is the fast-fashion model described as 'not sustainable'?", ['Because it is based on overconsumption.', 'Because clothes are too expensive.', 'Because brands sell too few collections.', 'Because consumers keep clothes for too long.'],
+        "Paragraphe 3 : *not sustainable, because it is based on overconsumption*."],
+      ['vocab', "If a brand is 'lagging behind', it…", ['is slower than others to make progress.', 'is the leader of the market.', 'has stopped selling clothes.', 'has signed the SCAP.'],
+        "*to lag behind* = être à la traîne."],
+      ['detail', 'Which solution is NOT mentioned in the text?', ['Banning online shopping', 'Using recycled materials', 'Reusing unsold stock', 'Limiting hazardous chemicals'],
+        "Le paragraphe 4 ne parle jamais d'interdire les achats en ligne."],
+      ['inference', 'According to the last sentence, what can consumers do?', ['Buy fewer clothes of better quality.', 'Buy more cheap clothes.', 'Stop wearing clothes made in the UK.', 'Only shop online.'],
+        "*buying fewer, better-quality clothes* réduit l'empreinte de la mode."],
+    ],
+  },
+  {
+    id: 'food',
+    title: 'Wasting food, wasting the planet',
+    theme: 'food',
+    lvl: 2,
+    paragraphs: [
+      'Every year, millions of tons of food are thrown away around the world, while many people cannot afford a healthy meal. Food waste is now considered a major issue in our society, with serious environmental and social consequences.',
+      'Waste happens at every stage: on farms, in supermarkets, in restaurants and, above all, in our homes. Household waste represents a large share of the problem. We buy too much, we forget food at the back of the fridge, and we throw away products that could still be eaten. This overconsumption has a cost for the planet: producing, transporting and destroying food that nobody eats leads to environmental damage and contributes to climate change.',
+      'How can we reduce food waste? First, people should change their consumption habits: plan their meals, buy only what they need and use leftovers. Second, we must raise awareness, especially among young people, for example through school projects. Finally, governments should take action, by encouraging supermarkets to give unsold food to charities instead of throwing it away.',
+      'The way we eat is also part of the debate. Every January, the Veganuary movement encourages people to try a vegan diet for a month. Its supporters say that scientific research shows that a vegan diet can help natural ecosystems. Others prefer Regenuary, a more moderate approach which promotes sustainable food, such as local products from farms that respect the soil, without eliminating meat. In both cases, the message is the same: what we put on our plates matters.',
+    ],
+    questions: [
+      ['general', 'What is the text about?', ['Food waste and more sustainable ways of eating', 'How to cook vegan recipes', 'The history of supermarkets', 'The price of meat'],
+        "Le texte traite du gaspillage puis de l'alimentation durable (Veganuary, Regenuary)."],
+      ['detail', 'According to the text, where does a large share of food waste come from?', ['Households', 'Restaurants only', 'Farms only', 'Charities'],
+        "Paragraphe 2 : *Household waste represents a large share of the problem*."],
+      ['cause', 'Why does food waste contribute to climate change?', ['Producing, transporting and destroying uneaten food damages the environment.', 'People eat too much meat.', 'Supermarkets give food to charities.', 'Fridges use too much energy.'],
+        "Paragraphe 2 : *producing, transporting and destroying food that nobody eats leads to environmental damage*."],
+      ['detail', 'Which solution involves governments?', ['Encouraging supermarkets to give unsold food to charities', 'Planning meals at home', 'Using leftovers', 'Organising school projects'],
+        "Paragraphe 3 : *governments should take action, by encouraging supermarkets…*"],
+      ['vocab', "'To raise awareness' (paragraph 3) means…", ['to make people more conscious of a problem', 'to increase prices', 'to build schools', 'to grow vegetables'],
+        "*to raise awareness* = sensibiliser."],
+      ['detail', 'What is the difference between Veganuary and Regenuary?', ['Regenuary does not eliminate meat.', 'Regenuary lasts all year.', 'Veganuary allows meat.', 'There is no difference.'],
+        "Paragraphe 4 : Regenuary est *a more moderate approach … without eliminating meat*."],
+      ['main', 'What is the common message of both movements?', ['What we eat has an impact.', 'Meat should be banned.', 'Food should be cheaper.', 'People should eat less in January only.'],
+        "Dernière phrase : *what we put on our plates matters*."],
+    ],
+  },
+  {
+    id: 'tourism',
+    title: 'Tourists, go home?',
+    theme: 'overtourism',
+    lvl: 2,
+    paragraphs: [
+      'Last summer, residents of Barcelona sprayed tourists with water pistols during a protest against mass tourism. Similar demonstrations took place in Mexico and in several other European cities. Behind these images lies a growing problem: overtourism.',
+      'Tourism is not new in Barcelona, but the numbers have become enormous. According to the BBC report studied in class, the city received 15 million visitors in one year – about ten times its population. Locals complain about overcrowding in the city centre, more traffic and more waste. Tourism also increases water consumption and energy use, at a time when resources are under pressure.',
+      'For many residents, the biggest problem is housing. As more and more flats are turned into short-term rentals for visitors, there are fewer homes available for local people. As a result, rents have become very pricey: according to the report, the average cost of renting has doubled over the past decade. Young people in particular find it difficult to stay in the neighbourhoods where they grew up.',
+      'Yet tourism also brings benefits. It contributes to the local economy and creates income and jobs, especially in hotels, restaurants and shops. This is why cities are looking for a balance rather than closing their doors: some limit new short-term rentals, others introduce tourist taxes or restrict the number of cruise ships.',
+    ],
+    questions: [
+      ['main', 'What is the main subject of the text?', ['The problems caused by too many tourists', 'The history of Barcelona', 'How to rent a flat', 'Water pistols'],
+        "Paragraphe 1 : *a growing problem: overtourism*."],
+      ['detail', 'According to the BBC report, how many visitors did Barcelona receive in one year?', ['15 million', '1.5 million', '50 million', '150,000'],
+        "Paragraphe 2 : *15 million visitors in one year* (chiffre du support)."],
+      ['cause', 'Why have rents become more expensive?', ['Many flats have been turned into short-term rentals.', 'Residents have bought more flats.', 'The city has built too many hotels.', 'Tourists stay in campsites.'],
+        "Paragraphe 3 : moins de logements pour les habitants, car beaucoup deviennent des locations de courte durée."],
+      ['vocab', "'Pricey' (paragraph 3) means…", ['expensive', 'cheap', 'rare', 'comfortable'],
+        "*pricey* = cher."],
+      ['detail', 'Which positive effect of tourism is mentioned?', ['It creates income and jobs.', 'It reduces traffic.', 'It lowers rents.', 'It saves water.'],
+        "Paragraphe 4 : *It contributes to the local economy and creates income and jobs*."],
+      ['inference', "What does the last paragraph suggest about cities' strategy?", ['They want to control tourism rather than stop it.', 'They want to ban all tourists.', 'They want to build more short-term rentals.', 'They want to stop all cruise ships.'],
+        "*looking for a balance rather than closing their doors* : limiter, taxer, réguler."],
+      ['vocab', "'Overcrowding' (paragraph 2) refers to…", ['too many people in one place', 'too many rules', 'too much noise from cars', 'too few visitors'],
+        "*overcrowding* = surfréquentation."],
+    ],
+  },
+  {
+    id: 'teens',
+    title: 'Growing up online',
+    theme: 'social-media',
+    lvl: 2,
+    paragraphs: [
+      'For most teenagers, getting their first smartphone is an important milestone. Social media has become a central part of their lives: they log on to build their social identity, to interact with their peers, to share personal stories and to make new friends. Likes and shares have become a way of measuring popularity.',
+      'However, researchers are increasingly worried about the consequences of excessive use. Studies have found that teenagers who spend many hours online face a heightened risk of depressive symptoms and anxiety. Sleep disruptions are also common, since many young people keep scrolling late at night. In addition, teenagers can easily stumble upon harmful content, and constant comparison with others may lower their self-confidence.',
+      'Parents have a pivotal role to play. Experts advise them to set an example with their own screen time, to set clear limits and to talk openly with their children about their online lives. Several practical solutions are recommended: creating a family social media plan, delaying access to a first phone, keeping phones out of bedrooms at night, eating meals without screens and encouraging screen-free activities such as sport or music.',
+      'Social media is not going to disappear, and it also has benefits: it can help isolated teenagers find support and stay in touch with friends. The challenge is not to ban it, but to help young people use it with caution.',
+    ],
+    questions: [
+      ['general', 'What is the text mainly about?', ["Teenagers' use of social media and its effects", 'How to create a social media account', 'The history of smartphones', 'Why teenagers prefer music to sport'],
+        "Le texte présente les usages des adolescents, les risques et les solutions."],
+      ['detail', 'Why do teenagers log on to social media, according to the text?', ['To build their identity and interact with peers', 'To do homework', 'To find a job', 'To avoid their parents'],
+        "Paragraphe 1 : *to build their social identity, to interact with their peers…*"],
+      ['vocab', "'Heightened' (paragraph 2) is closest in meaning to…", ['increased', 'reduced', 'hidden', 'normal'],
+        "*a heightened risk* = un risque accru."],
+      ['cause', 'Why are sleep disruptions common among teenagers?', ['Many keep scrolling late at night.', 'They do too much sport.', 'They eat meals without screens.', 'They get up too late.'],
+        "Paragraphe 2 : *many young people keep scrolling late at night*."],
+      ['detail', 'Which recommendation is NOT mentioned?', ['Giving teenagers a second phone', 'Keeping phones out of bedrooms', 'Eating meals without screens', 'Delaying access to a first phone'],
+        "Le paragraphe 3 ne parle jamais d'un deuxième téléphone."],
+      ['vocab', "'Pivotal' (paragraph 3) means…", ['essential', 'secondary', 'dangerous', 'expensive'],
+        "*pivotal* = essentiel, déterminant."],
+      ['inference', "What is the author's position in the last paragraph?", ['Social media should be used carefully, not banned.', 'Social media should be banned for teenagers.', 'Social media has no benefits.', 'Parents should not intervene.'],
+        "*The challenge is not to ban it, but to help young people use it with caution.*"],
+    ],
+  },
+  {
+    id: 'csr',
+    title: 'Doing well by doing good',
+    theme: 'csr',
+    lvl: 3,
+    paragraphs: [
+      'For a long time, the main objective of companies was clear: to maximise profit for their shareholders. Social and environmental questions were left to governments and charities. Today, this view is changing. More and more firms recognise that they have a responsibility towards people, the planet and society as a whole. This is what we call Corporate Social Responsibility, or CSR.',
+      "CSR is often summarised by the 'triple bottom line'. A company should not only measure its profit – its economic performance – but also its impact on people and on the planet. The 'people' dimension includes health, equality, fair practices and respect for human rights. The 'planet' dimension covers carbon emissions, pollution, waste and green practices.",
+      'Companies can take responsibility in different ways: environmental responsibility (reducing their footprint), ethical responsibility (treating employees and suppliers fairly), philanthropic responsibility (supporting charities or local projects) and economic responsibility (staying profitable in order to create jobs over time).',
+      "Why should a business care? First, because it can reap real benefits. A good CSR policy improves brand image: consumers may identify with the company's values, and the brand is positioned positively in their minds. It can also improve employee satisfaction and help attract talented candidates. In other words, CSR can be a powerful marketing tool.",
+      'But this is also where the risk lies. Some companies talk a lot about the environment without changing their practices – a strategy known as greenwashing. As consumers become more aware, such strategies can backfire and damage the very image they were meant to improve.',
+    ],
+    questions: [
+      ['main', 'What is the text mainly about?', ['The principles and benefits of CSR', 'How to become a shareholder', 'The history of charities', 'Why profit is the only goal of companies'],
+        "Le texte définit la RSE, ses dimensions et ses avantages (et ses dérives)."],
+      ['detail', 'What are the three elements of the triple bottom line?', ['Profit, people and planet', 'Price, product and place', 'Profit, power and production', 'People, pollution and price'],
+        "Paragraphe 2 : profit, *people* et *planet*."],
+      ['detail', 'Supporting local projects is an example of which kind of responsibility?', ['Philanthropic', 'Economic', 'Environmental', 'Legal'],
+        "Paragraphe 3 : *philanthropic responsibility (supporting charities or local projects)*."],
+      ['vocab', "'To reap benefits' (paragraph 4) means…", ['to obtain advantages', 'to lose money', 'to share costs', 'to cut jobs'],
+        "*to reap benefits* = récolter des bénéfices."],
+      ['cause', 'According to the text, how can CSR help a company recruit?', ['It improves employee satisfaction and attracts talented candidates.', 'It lowers salaries.', 'It reduces the number of applicants.', 'It removes the need for interviews.'],
+        "Paragraphe 4 : *improve employee satisfaction and help attract talented candidates*."],
+      ['vocab', "What is 'greenwashing'?", ['Claiming to be green without real changes', 'Washing clothes with eco-friendly products', 'Painting offices green', 'Planting trees near factories'],
+        "Paragraphe 5 : parler d'environnement sans changer ses pratiques."],
+      ['inference', "What does 'such strategies can backfire' suggest?", ['They can produce the opposite of the intended effect.', 'They always work.', 'They are illegal everywhere.', 'They improve brand image.'],
+        "*to backfire* = se retourner contre son auteur : l'image qu'on voulait améliorer est abîmée."],
+    ],
+  },
+  {
+    id: 'cobalt',
+    title: 'The hidden side of our batteries',
+    theme: 'cobalt',
+    lvl: 3,
+    paragraphs: [
+      "Our smartphones, laptops and electric cars all depend on rechargeable batteries – and many of these batteries contain cobalt. As the world moves towards greener energy, the demand for this critical mineral keeps rising. A large share of the world's cobalt comes from the Democratic Republic of the Congo (DRC).",
+      'For many local communities, mining is a vital source of income. Thousands of families rely on it to survive. But the reality in the mines is harsh. Many miners work long hours in physically demanding conditions, often without safety equipment. Some children also work in the mines instead of going to school. In the east of the country, the situation is made worse by a conflict involving armed groups such as the M23 rebel group.',
+      'This creates what experts call the paradox of the energy transition: the technologies that are supposed to protect the planet depend on minerals that are sometimes extracted in conditions of exploitation. For international companies, the problem is difficult to solve. Cobalt changes hands many times between the mine and the factory, so it is hard to trace its origin along the supply chain.',
+      'Some companies have reacted by imposing stricter rules on their suppliers. But should they stop buying cobalt from the DRC altogether? Not necessarily. If they did, the families who depend on mining could lose their livelihoods. Companies therefore face a real dilemma between their ethical responsibility and the economic needs of local people.',
+    ],
+    questions: [
+      ['main', 'What is the main problem described in the text?', ['Cobalt used in batteries is sometimes extracted in very bad conditions.', 'Electric cars are too expensive.', 'The DRC refuses to export cobalt.', 'Batteries no longer need cobalt.'],
+        "Paragraphes 2 et 3 : conditions dangereuses, travail des enfants, exploitation."],
+      ['detail', 'Why is the demand for cobalt rising?', ['Because of the move towards greener energy and batteries', 'Because of the fashion industry', 'Because of tourism', 'Because mines are closing'],
+        "Paragraphe 1 : *As the world moves towards greener energy, the demand … keeps rising*."],
+      ['vocab', "'To rely on' (paragraph 2) means…", ['to depend on', 'to refuse', 'to sell', 'to protect'],
+        "*to rely on* = dépendre de, compter sur."],
+      ['detail', 'Which problem in the mines is mentioned?', ['Children working instead of going to school', 'Too many holidays', 'Very high wages', 'Excessive safety equipment'],
+        "Paragraphe 2 : *Some children also work in the mines instead of going to school*."],
+      ['cause', 'Why is it hard for companies to trace the origin of cobalt?', ['It changes hands many times along the supply chain.', 'It is produced in secret laboratories.', 'It is mixed with other metals in the mines.', 'It is never exported.'],
+        "Paragraphe 3 : *Cobalt changes hands many times between the mine and the factory*."],
+      ['inference', 'Why might stopping all cobalt purchases from the DRC be harmful?', ['Local families could lose their source of income.', 'Batteries would become free.', 'The conflict would end immediately.', 'Children would have to work more.'],
+        "Paragraphe 4 : *the families who depend on mining could lose their livelihoods*."],
+      ['vocab', "'Livelihoods' (paragraph 4) means…", ['the means of earning a living', 'lifestyles', 'life expectancy', 'local traditions'],
+        "*livelihoods* = moyens de subsistance."],
+    ],
+  },
+  {
+    id: 'gender',
+    title: 'Breaking the glass ceiling',
+    theme: 'gender',
+    lvl: 3,
+    paragraphs: [
+      "Women today are better educated than ever, yet they remain under-represented at the top of companies. The expression 'glass ceiling' describes the invisible barriers that prevent women from reaching the highest positions, despite their skills and qualifications. Another expression, the 'sticky floor', describes the obstacles that keep many workers – often women – stuck in low-paid jobs at the bottom of the ladder.",
+      'Pay is one of the clearest signs of inequality. According to the document studied in class, the gender pay gap in the European Union was 12.7 % in 2022: on average, women earned less per hour than men. One explanation is that men and women do not always work in the same sectors. Female-dominated sectors, such as some care and health jobs, are often less well paid.',
+      "However, the quality of a job is not only about pay. Working time, a safe physical environment and the chance to use one's skills also matter. Interestingly, the document shows that women report a better work-life balance overall, even though they still face obstacles to reach executive positions.",
+      'Some countries have decided to act. In Germany, voluntary commitments did not yield enough results, so the government introduced quotas for women on company boards. The document compares companies with at least two women on their boards: 97 % in the United States, 87 % in France, but only 13 % in Germany. Supporters of quotas say they are the only way to change things quickly; opponents argue that positions should be given on merit alone.',
+    ],
+    questions: [
+      ['main', 'What is the text about?', ['Inequalities between women and men at work', 'The design of office buildings', 'The history of the European Union', 'How to become a care worker'],
+        "Le texte porte sur le plafond de verre, l'écart salarial et les quotas."],
+      ['vocab', "What does the 'sticky floor' describe?", ['Obstacles that keep workers stuck in low-paid jobs', 'A dirty office floor', 'A bonus for managers', 'A type of quota'],
+        "Paragraphe 1 : *the obstacles that keep many workers … stuck in low-paid jobs*."],
+      ['detail', 'According to the document, what was the gender pay gap in the EU in 2022?', ['12.7 %', '2.7 %', '27 %', '7.2 %'],
+        "Paragraphe 2 : 12,7 % en 2022 (chiffre du support)."],
+      ['cause', 'What is one explanation for the pay gap given in the text?', ['Women and men often work in different sectors.', 'Women work more hours than men.', 'Men are better qualified.', 'Women refuse executive positions.'],
+        "Paragraphe 2 : *men and women do not always work in the same sectors*."],
+      ['detail', 'Which country had the lowest proportion of companies with at least two women on their boards?', ['Germany', 'France', 'The United States', 'The text does not say.'],
+        "Paragraphe 4 : 13 % en Allemagne, contre 87 % en France et 97 % aux États-Unis."],
+      ['vocab', "'To yield results' (paragraph 4) means…", ['to produce results', 'to hide results', 'to forget results', 'to expect results'],
+        "*to yield results* = produire des résultats."],
+      ['inference', 'Why did Germany introduce quotas?', ['Because voluntary measures had not worked well enough.', 'Because women asked to leave boards.', 'Because the United States forced it to.', 'Because there were already too many women on boards.'],
+        "Paragraphe 4 : *voluntary commitments did not yield enough results, so…*"],
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'Can a robot be a teacher?',
+    theme: 'ai-education',
+    lvl: 2,
+    paragraphs: [
+      'Artificial intelligence is entering classrooms. In some schools, pupils now use learning platforms that adapt exercises to their level: if a pupil makes mistakes, the platform suggests easier activities; if he or she succeeds, it offers more challenging ones. Supporters believe that this kind of tool can help every pupil excel in the subjects they study.',
+      'AI can also complement the work of teachers. It can help them prepare lessons, correct simple exercises and identify what each pupil can already do. In large classes, where teachers do not have enough time for everyone, this support could make a real difference. Some teachers say that, thanks to these tools, they spend less time on repetitive tasks and more time with the pupils who need help the most.',
+      'However, many people have doubts. Learning is not only about solving exercises: pupils also need to interact with other children and with adults. An AI is a machine; it cannot replace human interaction, encourage a shy pupil or notice that a child is upset. Some critics fear that relying too much on technology could dehumanise learning.',
+      'For most experts, the real question is not whether AI should be used, but how. AI can be a useful assistant, but it cannot be a substitute for teachers. Removing teachers from the equation could harm pupils in the long run. Schools will therefore need clear rules on how these tools are used, and teachers will need training to use them well.',
+    ],
+    questions: [
+      ['general', 'What is the text mainly about?', ['The advantages and limits of AI in education', 'How to build a robot', 'The history of schools', 'Why teachers are paid too little'],
+        "Le texte présente les arguments pour et contre l'IA à l'école."],
+      ['detail', 'What can learning platforms do, according to the text?', ["Adapt exercises to each pupil's level", 'Replace school buildings', "Choose pupils' friends", 'Organise school trips'],
+        "Paragraphe 1 : *platforms that adapt exercises to their level*."],
+      ['vocab', "'To complement' (paragraph 2) means…", ['to add to and improve', 'to finish', 'to criticise', 'to replace'],
+        "*to complement* = compléter, apporter un complément (≠ *to complete* = terminer)."],
+      ['detail', 'Which limit of AI is mentioned?', ['It cannot replace human interaction.', 'It is too slow.', 'It cannot correct exercises.', 'It only works in maths.'],
+        "Paragraphe 3 : *it cannot replace human interaction*."],
+      ['vocab', "'A substitute for teachers' (paragraph 4) is…", ['something that replaces teachers', "a teacher's assistant", 'a school subject', 'a type of exam'],
+        "*a substitute* = un remplaçant, un substitut."],
+      ['inference', "What is the experts' position?", ['AI should be used as an assistant, not as a replacement.', 'AI should be banned from schools.', 'AI should replace all teachers.', 'AI is useless in education.'],
+        "Paragraphe 4 : *AI can be a useful assistant, but it cannot be a substitute for teachers*."],
+    ],
+  },
+  {
+    id: 'emma',
+    title: 'From application to first day',
+    theme: 'working-world',
+    lvl: 1,
+    paragraphs: [
+      'Emma is a third-year business student. This year, she is following a sandwich course: she alternates periods at university and periods in a company. Last spring, she started job hunting to find a company that would accept her.',
+      'First, she updated her résumé and wrote a cover letter for each job offer she found interesting. She applied for about twenty positions. Some companies never answered, and others turned her down because she did not meet all the requirements. It was a little daunting, but she did not give up.',
+      'In May, a car dealership invited her to a job interview. The recruiter asked her about her strengths and weaknesses and about her experience in retail. Emma explained that she was reliable, that she worked well in a team and that she was keen to learn. A week later, she received a job offer. She was hired!',
+      'Today, Emma has been working at the dealership for three months. Her manager is demanding but fair, and she is learning a lot. She sometimes finds it tiring to commute between home, university and the company, but she is happy with her choice. She hopes that this experience will help her climb the career ladder after her degree.',
+    ],
+    questions: [
+      ['general', 'What is the text about?', ["A student's search for a work-study position", 'How to sell cars', "A manager's career", 'The history of a car dealership'],
+        "Le texte raconte comment Emma a trouvé son alternance."],
+      ['vocab', "What is a 'sandwich course'?", ['A course that alternates study and work', 'A cooking course', 'A short holiday', 'A part-time job in a restaurant'],
+        "Paragraphe 1 : *she alternates periods at university and periods in a company*."],
+      ['detail', 'Why did some companies turn her down?', ['She did not meet all the requirements.', 'She sent no cover letter.', 'She was too experienced.', 'She did not speak English.'],
+        "Paragraphe 2 : *because she did not meet all the requirements*."],
+      ['vocab', "'Turned her down' (paragraph 2) means…", ['refused her', 'called her', 'promoted her', 'paid her'],
+        "*to turn down* = refuser."],
+      ['detail', 'Which quality did Emma mention during her interview?', ['She is reliable.', 'She is lazy.', 'She prefers to work alone.', 'She is not interested in learning.'],
+        "Paragraphe 3 : *she was reliable, … worked well in a team … keen to learn*."],
+      ['inference', 'How does Emma feel about her choice today?', ['She is happy with it.', 'She regrets it.', 'She wants to resign.', 'She is indifferent.'],
+        "Paragraphe 4 : *she is happy with her choice*."],
+      ['vocab', "'To climb the career ladder' (paragraph 4) means…", ['to get promoted to higher positions', 'to work on a building site', 'to change careers', 'to leave the company'],
+        "*to climb the career ladder* = gravir les échelons."],
+    ],
+  },
+];
+
+function build() {
+  const passages: Passage[] = [];
+  const items: McqItem[] = [];
+  for (const d of DEFS) {
+    const ids: string[] = [];
+    d.questions.forEach(([qtype, prompt, options, exp], i) => {
+      const id = `rd-${d.id}-${i + 1}`;
+      ids.push(id);
+      const lvl = (qtype === 'inference' ? Math.min(4, d.lvl + 1) : d.lvl) as Level;
+      items.push({
+        id,
+        kind: 'mcq',
+        cat: 'reading',
+        lvl,
+        src: 'E',
+        theme: d.theme,
+        prompt,
+        options,
+        exp,
+        passage: `rd-${d.id}`,
+        qtype,
+        instr: 'Read the text and choose the correct answer.',
+      });
+    });
+    passages.push({
+      id: `rd-${d.id}`,
+      kind: 'reading',
+      title: d.title,
+      theme: d.theme,
+      lvl: d.lvl,
+      src: 'E',
+      intro: d.intro,
+      paragraphs: d.paragraphs,
+      itemIds: ids,
+    });
+  }
+  return { passages, items };
+}
+
+const built = build();
+export const READING_PASSAGES: Passage[] = built.passages;
+export const READING_ITEMS: McqItem[] = built.items;
