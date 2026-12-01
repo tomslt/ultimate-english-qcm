@@ -1,5 +1,5 @@
 import type { Cat } from './types';
-import { allVocabIds, itemMeta, STATIC_ITEMS } from './bank';
+import { itemMeta, STATIC_ITEMS } from './bank';
 import type { ItemStat, StoreData } from './store';
 import { isInErrorLog } from './sessions';
 import { NOTIONS, NOTION_BY_ID } from '../data/notions';

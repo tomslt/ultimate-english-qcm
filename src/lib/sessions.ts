@@ -1,5 +1,5 @@
 import type { AnswerRecord, Cat, Item, Level, Presented } from './types';
-import { allVocabIds, getItem, itemMeta, parseVocabId, PASSAGES, passageItemIds, STATIC_ITEMS } from './bank';
+import { allVocabIds, getItem, itemMeta, parseVocabId, PASSAGES, STATIC_ITEMS } from './bank';
 import type { VocabMode } from './vocabGen';
 import { defaultRng, permutation, shuffle, uid, type Rng } from './random';
 import type { ItemStat, SessionRecord, StoredPresented, Tally } from './store';
@@ -18,6 +18,8 @@ export interface PracticeFilter {
   vocabModes?: VocabMode[];
   /** inclure les questions liées à un texte (lecture, paragraphes à trous) */
   includePassages?: boolean;
+  /** seulement les phrases à trou (« ___ ») */
+  blankOnly?: boolean;
 }
 
 export type Strategy = 'smart' | 'new' | 'errors' | 'random';
@@ -31,9 +33,10 @@ export function poolIds(f: PracticeFilter): string[] {
     if (f.themes && (!it.theme || !f.themes.includes(it.theme))) continue;
     if (f.levels && !f.levels.includes(it.lvl)) continue;
     if (!f.includePassages && it.kind === 'mcq' && it.passage) continue;
+    if (f.blankOnly && !(it.kind === 'mcq' && it.prompt.includes('___'))) continue;
     ids.push(it.id);
   }
-  const wantsVocab = (!f.cats || f.cats.includes('vocab')) && !f.notions && (!f.kinds || f.kinds.includes('mcq'));
+  const wantsVocab = (!f.cats || f.cats.includes('vocab')) && !f.notions && !f.blankOnly && (!f.kinds || f.kinds.includes('mcq'));
   if (wantsVocab) {
     const modes = f.vocabModes ?? ['ef', 'fe'];
     for (const id of allVocabIds(modes, f.themes)) {
@@ -95,6 +98,59 @@ export function pickIds(
       .map((x) => x.id);
   }
   return shuffled;
+}
+
+/** Poids de chaque type d'exercice dans une série mélangée (proche de la répartition de l'examen blanc) */
+export const CAT_WEIGHT: Record<Cat, number> = { grammar: 0.5, vocab: 0.17, synonym: 0.1, theme: 0.13, error: 0.1, fill: 0.1, reading: 0.1 };
+
+/** Tirage équilibré : chaque type d'exercice sélectionné reçoit sa part de la série */
+export function pickBalanced(
+  f: PracticeFilter,
+  n: number,
+  strategy: Strategy,
+  stats: Record<string, ItemStat>,
+  rng: Rng = defaultRng,
+  progressive = false,
+): string[] {
+  const ids = poolIds(f);
+  const byCat = new Map<Cat, string[]>();
+  for (const id of ids) {
+    const c = itemMeta(id)?.cat;
+    if (!c) continue;
+    if (!byCat.has(c)) byCat.set(c, []);
+    byCat.get(c)!.push(id);
+  }
+  if (byCat.size <= 1) return pickIds(ids, n, strategy, stats, rng, progressive);
+  const cats = [...byCat.keys()];
+  const totalW = cats.reduce((a, c) => a + CAT_WEIGHT[c], 0);
+  const quotas = cats.map((c) => {
+    const q = (CAT_WEIGHT[c] / totalW) * n;
+    return { c, k: Math.floor(q), r: q % 1 };
+  });
+  let left = n - quotas.reduce((a, x) => a + x.k, 0);
+  [...quotas].sort((a, b) => b.r - a.r).forEach((x) => {
+    if (left > 0) {
+      x.k += 1;
+      left -= 1;
+    }
+  });
+  const picked: string[] = [];
+  let deficit = 0;
+  for (const x of quotas) {
+    const got = pickIds(byCat.get(x.c)!, x.k, strategy, stats, rng);
+    picked.push(...got);
+    deficit += x.k - got.length;
+  }
+  if (deficit > 0) {
+    const taken = new Set(picked);
+    picked.push(...pickIds(ids.filter((id) => !taken.has(id)), deficit, strategy, stats, rng));
+  }
+  const shuffled = shuffle(picked, rng);
+  if (!progressive) return shuffled;
+  return shuffled
+    .map((id, i) => ({ id, i, l: itemMeta(id)?.lvl ?? 2 }))
+    .sort((a, b) => a.l - b.l || a.i - b.i)
+    .map((x) => x.id);
 }
 
 export function present(id: string, rng: Rng = defaultRng, key?: string): Presented | null {

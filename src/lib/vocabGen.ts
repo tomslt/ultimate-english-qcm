@@ -77,7 +77,7 @@ export function makeVocabItem(entry: VocabEntry, mode: VocabMode, rng: Rng): Mcq
     prompt,
     options: [shown(entry), ...ds.map(shown)],
     exp: `*${entry.en}* = ${entry.fr}${entry.def ? ` (${entry.def})` : ''}.${set ? ` Thème : ${set.fr}.` : ''}`,
-    why: ds.map((d) => `*${d.en}* = ${d.fr}.`),
+    why: ds.map((d) => (mode === 'ef' ? `traduction de *${d.en}*.` : `signifie « ${d.fr} ».`)),
     ex: entry.ex,
     instr,
   };

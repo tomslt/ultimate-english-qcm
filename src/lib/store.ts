@@ -66,6 +66,8 @@ export interface ActiveRun {
   current: number;
   /** réglages pour relancer une série identique */
   preset?: string;
+  /** identifiant du bilan enregistré une fois la série terminée */
+  recordId?: string;
 }
 
 export interface StoreData {
