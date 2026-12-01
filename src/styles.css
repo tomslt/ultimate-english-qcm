@@ -1349,11 +1349,15 @@ mark.hl {
   width: 100%;
 }
 
-.chart svg {
+.chart > svg {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+}
+
+.chart .row svg {
+  flex: none;
 }
 
 .chart-tip {

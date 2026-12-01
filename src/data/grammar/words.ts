@@ -163,9 +163,9 @@ export const WORDS: McqItem[] = [
     'He was the worst prepared of the team.'),
 
   // ── Quantifiers ────────────────────────────────────────────
-  quant(1, 1, 'S', 'She has ___ friends at work.', ['many', 'much', 'a little', 'little'],
+  quant(1, 1, 'S', 'She has ___ friends at work.', ['many', 'much', 'a little', 'a lot'],
     '*friends* est dénombrable pluriel → *many*.',
-    ['*much* va avec un indénombrable.', '*a little* va avec un indénombrable.', '*little* va avec un indénombrable.'],
+    ['*much* va avec un indénombrable.', '*a little* va avec un indénombrable.', '*a lot* doit être suivi de *of* devant un nom (*a lot of friends*).'],
     'How many employees work here?'),
   quant(2, 1, 'S', "We don't have ___ information about the project.", ['much', 'many', 'a few', 'few'],
     '*information* est indénombrable → *much*.',
