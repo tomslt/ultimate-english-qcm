@@ -1,0 +1,13 @@
+{
+  "name": "Ultimate English QCM",
+  "short_name": "English QCM",
+  "description": "Révision d'anglais BUT TC : QCM, grammaire, vocabulaire et examens blancs.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F8",
+  "theme_color": "#12294F",
+  "lang": "fr",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
