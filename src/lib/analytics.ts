@@ -4,7 +4,7 @@
 // ni tant que GOATCOUNTER_CODE est vide.
 
 /** Code du compte GoatCounter (l'adresse du tableau de bord est https://CODE.goatcounter.com). Vide = statistiques désactivées. */
-export const GOATCOUNTER_CODE = '';
+export const GOATCOUNTER_CODE = 'tomslt';
 
 /** Clé qui exclut ce navigateur des statistiques (pour ne pas compter ses propres visites). */
 export const SKIP_KEY = 'uqcm-ne-pas-compter';
