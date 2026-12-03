@@ -118,6 +118,15 @@ Le site est publié avec GitHub Pages à partir de la branche `gh-pages` (régla
 
 La publication prend en général une à deux minutes. Le site utilise des chemins relatifs (`base: './'`), donc le dossier `dist/` peut aussi être déposé tel quel sur Netlify, Vercel ou n'importe quel hébergement statique (commande de build `npm run build`, dossier publié `dist`).
 
+## Statistiques de visite
+
+Le site compte les visites avec [GoatCounter](https://www.goatcounter.com) : nombre de visiteurs, pages consultées, appareil, provenance. Le tableau de bord est privé (seul le propriétaire du compte le voit) et aucun cookie n'est posé.
+
+- Le code du compte se règle dans `src/lib/analytics.ts` (`GOATCOUNTER_CODE`). Vide = rien n'est envoyé.
+- Rien n'est compté en local ni pendant les tests.
+- Pour ne pas compter ses propres visites : ouvrir une fois le site avec `?moi` à la fin de l'adresse (`https://tomslt.github.io/ultimate-english-qcm/?moi`), sur chaque navigateur ou téléphone utilisé. `?moi=0` annule.
+- Les bloqueurs de publicité bloquent souvent GoatCounter : les chiffres sont un minimum.
+
 ## Limites connues
 
 - Pas de synchronisation entre appareils (seulement l'export / import manuel).
